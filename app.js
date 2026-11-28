@@ -4,7 +4,7 @@
   const cv = $('pecera'), ctx = cv.getContext('2d');
   const W = cv.width, H = cv.height, CX = W / 2, CY = 215, R = 190, BR = 21;
 
-  let balls = [], mix = 0.25, raf = null, total = 0, queue = [], done = 0, busy = false, auto = false, running = false;
+  let balls = [], mix = 0.25, raf = null, total = 0, queue = [], done = 0, waterResults = [], prizeResults = [], busy = false, auto = false, autoRun = 0, running = false;
 
   // Aleatorio criptográfico
   const rnd = (n) => {
@@ -92,16 +92,75 @@
     raf = requestAnimationFrame(loop);
   }
 
-  function nombrePuesto(i, prizes) {
-    return i < prizes ? i + 1 + '° premio' : 'Al agua ' + (i - prizes + 1);
+  function ordinal(n) {
+    if (n === 1) return '1er';
+    if (n === 2) return '2do';
+    if (n === 3) return '3er';
+    return n + '°';
   }
 
-  async function sacar() {
+  function nombrePuesto(i, cfg) {
+    return i < cfg.agua ? ordinal(i + 1) + ' número al agua' : (cfg.prizes - i + cfg.agua) + '° premio';
+  }
+
+  async function cuentaRegresiva(seconds, nextIndex, cfg, run) {
+    for (let remaining = seconds; remaining > 0; remaining--) {
+      if (!auto || run !== autoRun) return false;
+      const label = nombrePuesto(nextIndex, cfg);
+      if (nextIndex === cfg.agua) {
+        $('estado').textContent = '¡Ahora se vienen los números premiados!! · Siguiente ganador: ' + label + ' en ' + remaining + ' segundos';
+      } else if (nextIndex < cfg.agua) {
+        $('estado').textContent = 'Siguiente ' + label + ' en ' + remaining + ' segundos';
+      } else {
+        $('estado').textContent = 'Siguiente ganador: ' + label + ' en ' + remaining + ' segundos';
+      }
+      await sleep(1000);
+    }
+    return auto && run === autoRun;
+  }
+
+  function mostrarResultadosFinales() {
+    const ganadores = prizeResults.slice().sort((a, b) => a.place - b.place);
+    const listaGanadores = $('lista-ganadores');
+    listaGanadores.innerHTML = '';
+    for (const ganador of ganadores) {
+      const li = document.createElement('li');
+      li.className = 'ganador-final';
+      const lugar = document.createElement('span');
+      lugar.textContent = ordinal(ganador.place) + ' lugar';
+      const numero = document.createElement('strong');
+      numero.textContent = ganador.number;
+      li.append(lugar, numero);
+      listaGanadores.appendChild(li);
+    }
+
+    const listaAgua = $('lista-agua-final');
+    listaAgua.innerHTML = '';
+    for (const resultado of waterResults) {
+      const li = document.createElement('li');
+      const etiqueta = document.createElement('span');
+      etiqueta.textContent = ordinal(resultado.order) + ' número al agua';
+      const numero = document.createElement('strong');
+      numero.textContent = resultado.number;
+      li.append(etiqueta, numero);
+      listaAgua.appendChild(li);
+    }
+
+    $('resultados-en-vivo').hidden = true;
+    $('titulo-agua-final').hidden = waterResults.length === 0;
+    listaAgua.hidden = waterResults.length === 0;
+    $('resultados-finales').hidden = false;
+    return ganadores;
+  }
+
+  async function sacar(run = autoRun) {
     if (busy || done >= queue.length) return;
-    busy = true; $('sacar').disabled = true;
+    busy = true; $('sacar').disabled = true; $('auto').disabled = true;
     const cfg = queue.cfg, i = done, num = queue[i];
-    const label = nombrePuesto(i, cfg.prizes), esAgua = i >= cfg.prizes;
-    $('estado').textContent = 'Mezclando las bolas…';
+    const label = nombrePuesto(i, cfg), esAgua = i < cfg.agua;
+    $('estado').textContent = auto && cfg.agua === 0 && i === 0
+      ? '¡Ahora se vienen los números premiados!! · Mezclando las bolas…'
+      : 'Mezclando las bolas…';
     running = true;
     const t = setInterval(() => balls.forEach((b) => { if (Math.random() < 0.3) b.n = 1 + rnd(Math.max(total, 2)); }), 120);
     await sleep(2600);
@@ -110,22 +169,33 @@
     rv.innerHTML = '<div class="big" style="background:radial-gradient(circle at 35% 30%,#fff 0,' + c + ' 38%,#00000055 120%),' + c + '"><div><small>' + label + '</small><strong>' + num + '</strong></div></div>';
     rv.classList.remove('show'); void rv.offsetWidth; rv.classList.add('show');
     $('estado').textContent = '¡Salió el número ' + num + '!';
-    if (window.confetti) confetti({ particleCount: esAgua ? 60 : 130, spread: 80, origin: { y: 0.55 }, colors: COLORS });
+    if (window.confetti) confetti({ particleCount: esAgua ? 60 : i === queue.length - 1 ? 250 : 130, spread: 80, origin: { y: 0.55 }, colors: COLORS });
     await sleep(1900);
     const li = document.createElement('li');
     li.className = 'chip' + (esAgua ? ' agua' : '');
     li.innerHTML = '<b style="background:' + c + '">' + num + '</b><span>' + label + '</span>';
     $('lista').appendChild(li); li.scrollIntoView({ block: 'nearest' });
+    if (esAgua) waterResults.push({ order: i + 1, number: num });
+    else prizeResults.push({ place: cfg.prizes - (i - cfg.agua), number: num });
     done++; busy = false;
+    if (cfg.agua > 0 && done === cfg.agua) $('lista').innerHTML = '';
     if (done >= queue.length) return fin();
-    $('sacar').disabled = false;
-    $('estado').textContent = 'Siguiente: ' + nombrePuesto(done, cfg.prizes);
-    if (auto) { await sleep(500); if (auto) sacar(); }
+    $('sacar').disabled = $('auto').disabled = false;
+    if (auto && run === autoRun) {
+      const seconds = done < cfg.agua ? 15 : 30;
+      if (await cuentaRegresiva(seconds, done, cfg, run)) await sacar(run);
+    } else {
+      const label = nombrePuesto(done, cfg);
+      $('estado').textContent = done < cfg.agua ? 'Siguiente ' + label : 'Siguiente ganador: ' + label;
+    }
   }
 
   function fin() {
     auto = false;
-    $('estado').textContent = '🎉 ¡Sorteo finalizado! Felicitaciones a los ganadores';
+    autoRun++;
+    const ganadores = mostrarResultadosFinales();
+    const ganador = ganadores[0].number;
+    $('estado').textContent = '🎉 ¡Sorteo finalizado! Felicidades al ganador/a del 1.er premio: número ' + ganador + '. ¡Muchas felicitaciones!';
     $('sacar').hidden = $('auto').hidden = true; $('copiar').hidden = false;
     const end = Date.now() + 2500;
     (function f() {
@@ -138,9 +208,10 @@
 
   function abrir(cfg) {
     total = cfg.total; queue = pick(cfg.prizes + cfg.agua, cfg.total); queue.cfg = cfg;
-    done = 0; busy = false; auto = false; running = false;
+    done = 0; waterResults = []; prizeResults = []; busy = false; auto = false; autoRun++; running = false;
     $('titulo').textContent = cfg.name; $('lista').innerHTML = ''; $('reveal').classList.remove('show');
-    $('sacar').hidden = $('auto').hidden = false; $('sacar').disabled = false; $('copiar').hidden = true;
+    $('resultados-en-vivo').hidden = false; $('resultados-finales').hidden = true;
+    $('sacar').hidden = $('auto').hidden = false; $('sacar').disabled = $('auto').disabled = false; $('copiar').hidden = true;
     $('estado').textContent = 'Todo listo. Premios: ' + cfg.prizes + ' · Al agua: ' + cfg.agua + ' · Números: 1 al ' + cfg.total;
     initBalls();
     $('modal').classList.add('open'); $('modal').setAttribute('aria-hidden', 'false');
@@ -148,7 +219,7 @@
   }
 
   function cerrar() {
-    auto = false; $('modal').classList.remove('open'); $('modal').setAttribute('aria-hidden', 'true');
+    auto = false; autoRun++; $('modal').classList.remove('open'); $('modal').setAttribute('aria-hidden', 'true');
     cancelAnimationFrame(raf);
   }
 
@@ -160,14 +231,20 @@
     else if (cfg.prizes + cfg.agua > cfg.total) err.textContent = 'Premios + números al agua (' + (cfg.prizes + cfg.agua) + ') no pueden superar los números vendidos (' + cfg.total + ').';
     else { err.textContent = ''; abrir(cfg); }
   });
-  $('sacar').onclick = () => { auto = false; sacar(); };
-  $('auto').onclick = () => { auto = true; sacar(); };
+  $('sacar').onclick = () => { auto = false; autoRun++; sacar(autoRun); };
+  $('auto').onclick = () => {
+    if (auto) return;
+    auto = true; autoRun++; sacar(autoRun);
+  };
   $('cerrar').onclick = cerrar;
   $('modal').addEventListener('click', (e) => { if (e.target.id === 'modal') cerrar(); });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') cerrar(); });
   $('copiar').onclick = () => {
     const cfg = queue.cfg;
-    const txt = cfg.name + '\n' + queue.map((n, i) => nombrePuesto(i, cfg.prizes) + ': ' + n).join('\n');
+    const ganadores = prizeResults.slice().sort((a, b) => a.place - b.place);
+    const lineasGanadores = ganadores.map((ganador) => ordinal(ganador.place) + ' lugar: ' + ganador.number);
+    const lineasAgua = waterResults.map((resultado) => ordinal(resultado.order) + ' número al agua: ' + resultado.number);
+    const txt = [cfg.name, '', 'Números ganadores', ...lineasGanadores, '', 'Números al agua', ...(lineasAgua.length ? lineasAgua : ['Ninguno'])].join('\n');
     navigator.clipboard.writeText(txt).then(() => { $('copiar').textContent = '¡Copiado!'; setTimeout(() => ($('copiar').textContent = 'Copiar resultados'), 1800); });
   };
 })();
