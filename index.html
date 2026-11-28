@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gran Sorteo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+
+<main class="wrap">
+  <section class="glass card">
+    <div class="logo">🎟️</div>
+    <h1>Gran Sorteo</h1>
+    <p class="sub">Configura tu sorteo y deja que la suerte decida</p>
+    <form id="form" autocomplete="off">
+      <label>Nombre del sorteo
+        <input id="nombre" type="text" maxlength="60" placeholder="Ej: Sorteo Pro Fondos 2026" required>
+      </label>
+      <label>Números vendidos (total)
+        <input id="total" type="number" min="2" max="999999" placeholder="Ej: 500" required>
+      </label>
+      <div class="row">
+        <label>Cantidad de premios
+          <input id="premios" type="number" min="1" max="50" value="3" required>
+        </label>
+        <label>Números al agua
+          <input id="agua" type="number" min="0" max="50" value="2" required>
+        </label>
+      </div>
+      <p id="error" class="error" role="alert"></p>
+      <button class="btn" type="submit">🎰 Iniciar sorteo</button>
+    </form>
+  </section>
+</main>
+
+<div id="modal" class="modal" aria-hidden="true">
+  <div class="glass dialog" role="dialog" aria-modal="true">
+    <button id="cerrar" class="x" aria-label="Cerrar">✕</button>
+    <h2 id="titulo">Sorteo</h2>
+    <p id="estado" class="estado">Todo listo. ¡Que ruede la suerte!</p>
+    <div class="grid">
+      <div class="globewrap">
+        <canvas id="pecera" width="420" height="460"></canvas>
+        <div id="reveal" class="reveal"></div>
+      </div>
+      <div class="side">
+        <h3>Resultados</h3>
+        <ol id="lista" class="lista"></ol>
+        <div class="acciones">
+          <button id="sacar" class="btn">Sacar bola</button>
+          <button id="auto" class="btn alt">Sorteo automático</button>
+          <button id="copiar" class="btn ghost" hidden>Copiar resultados</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
