@@ -483,9 +483,16 @@
 
   $('form').addEventListener('submit', (e) => {
     e.preventDefault();
-    const cfg = { name: $('nombre').value.trim() || 'Gran Sorteo', total: +$('total').value, prizes: +$('premios').value, agua: +$('agua').value };
+    const cfg = {
+      name: $('nombre').value.trim() || 'Gran Sorteo',
+      total: Number($('total').value),
+      prizes: Number($('premios').value),
+      agua: Number($('agua').value)
+    };
     const err = $('error');
-    if (!(cfg.total >= 2) || !(cfg.prizes >= 1) || cfg.agua < 0) err.textContent = 'Revisa los datos: ingresa al menos 2 números y 1 premio.';
+    if (!Number.isInteger(cfg.total) || cfg.total < 2 || cfg.total > 999999) err.textContent = 'Ingresa entre 2 y 999.999 números vendidos.';
+    else if (!Number.isInteger(cfg.prizes) || cfg.prizes < 1 || cfg.prizes > 50) err.textContent = 'Ingresa entre 1 y 50 premios.';
+    else if (!Number.isInteger(cfg.agua) || cfg.agua < 0 || cfg.agua > 50) err.textContent = 'Ingresa entre 0 y 50 números al agua.';
     else if (cfg.prizes + cfg.agua > cfg.total) err.textContent = 'Premios + números al agua (' + (cfg.prizes + cfg.agua) + ') no pueden superar los números vendidos (' + cfg.total + ').';
     else { err.textContent = ''; abrir(cfg); }
   });

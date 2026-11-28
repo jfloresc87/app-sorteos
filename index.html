@@ -17,9 +17,9 @@
     <div class="logo">🎟️</div>
     <h1>Generador de resultados</h1>
     <p class="sub">Configura tu sorteo y deja que la suerte decida</p>
-    <form id="form" autocomplete="off">
+    <form id="form" autocomplete="off" novalidate>
       <label>Nombre del sorteo
-        <input id="nombre" type="text" maxlength="60" placeholder="Ej: Sorteo Pro Fondos 2026" required>
+        <input id="nombre" type="text" maxlength="60" placeholder="Ej: Sorteo Pro Fondos 2026">
       </label>
       <label>Números vendidos (total)
         <input id="total" type="number" min="2" max="999999" placeholder="Ej: 500" required>
@@ -55,7 +55,7 @@
         </div>
       </details>
       <p id="error" class="error" role="alert"></p>
-      <button class="btn" type="submit">🎰 Iniciar sorteo</button>
+      <button class="btn" type="submit">🎰 Comenzar sorteo</button>
     </form>
   </section>
 </main>
