@@ -14,7 +14,7 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v6
+        uses: actions/checkout@v4
 
       - name: Deploy website via FTP
         uses: SamKirkland/FTP-Deploy-Action@v4.4.0
@@ -25,7 +25,7 @@ jobs:
           protocol: ftp
           port: 21
           local-dir: ./
-          server-dir: /home/ulnlxkwm/sorteo/
+          server-dir: /sorteo/
           exclude: |
             **/.git*
             **/.git*/**
