@@ -47,6 +47,9 @@
     const accent = $('color-acento').value;
     const button = $('color-botones').value;
     const buttonAlt = adjustColor(button, -0.18);
+    $('preview-color-fondo').style.setProperty('--swatch-color', background);
+    $('preview-color-acento').style.setProperty('--swatch-color', accent);
+    $('preview-color-botones').style.setProperty('--swatch-color', button);
     root.setProperty('--background-start', adjustColor(background, -0.55));
     root.setProperty('--background-mid', background);
     root.setProperty('--background-end', adjustColor(background, -0.32));
@@ -245,26 +248,26 @@
 
   function dibujarLogo(ctx, logo, accent) {
     if (!logo) return;
-    const size = 152, x = (1080 - size) / 2, y = 72, inset = 12;
+    const size = 112, x = (1080 - size) / 2, y = 88, inset = 9;
     const scale = Math.min((size - inset * 2) / logo.naturalWidth, (size - inset * 2) / logo.naturalHeight);
     const width = logo.naturalWidth * scale, height = logo.naturalHeight * scale;
     ctx.save();
     ctx.beginPath();
-    ctx.roundRect(x, y, size, size, 28);
+    ctx.roundRect(x, y, size, size, 22);
     ctx.shadowColor = accent;
     ctx.shadowBlur = 30;
     ctx.fillStyle = 'rgba(255,255,255,.16)';
     ctx.fill();
     ctx.shadowBlur = 0;
     ctx.beginPath();
-    ctx.roundRect(x + inset, y + inset, size - inset * 2, size - inset * 2, 20);
+    ctx.roundRect(x + inset, y + inset, size - inset * 2, size - inset * 2, 16);
     ctx.clip();
     ctx.drawImage(logo, x + (size - width) / 2, y + (size - height) / 2, width, height);
     ctx.restore();
     ctx.strokeStyle = accent;
     ctx.lineWidth = 3;
     ctx.beginPath();
-    ctx.roundRect(x, y, size, size, 28);
+    ctx.roundRect(x, y, size, size, 22);
     ctx.stroke();
   }
 

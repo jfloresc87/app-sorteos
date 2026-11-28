@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=20261128-2005">
 </head>
 <body>
 <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
@@ -36,14 +36,23 @@
         <summary>Personalizar colores y logo</summary>
         <div class="personalizacion-contenido">
           <div class="colores">
-            <label>Fondo
-              <input id="color-fondo" type="color" value="#0b3156">
+            <label class="color-control">Fondo
+              <span class="color-picker">
+                <input id="color-fondo" type="color" value="#0b3156" aria-label="Elegir color de fondo">
+                <span id="preview-color-fondo" class="color-preview" aria-hidden="true" style="--swatch-color:#0b3156"></span>
+              </span>
             </label>
-            <label>Acento
-              <input id="color-acento" type="color" value="#43d8ed">
+            <label class="color-control">Acento
+              <span class="color-picker">
+                <input id="color-acento" type="color" value="#43d8ed" aria-label="Elegir color de acento">
+                <span id="preview-color-acento" class="color-preview" aria-hidden="true" style="--swatch-color:#43d8ed"></span>
+              </span>
             </label>
-            <label>Botones
-              <input id="color-botones" type="color" value="#43d8ed">
+            <label class="color-control">Botones
+              <span class="color-picker">
+                <input id="color-botones" type="color" value="#43d8ed" aria-label="Elegir color de botones">
+                <span id="preview-color-botones" class="color-preview" aria-hidden="true" style="--swatch-color:#43d8ed"></span>
+              </span>
             </label>
           </div>
           <label>Logo o imagen (máximo 5 MB)
@@ -94,6 +103,6 @@
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
-<script src="app.js?v=20261128-2002"></script>
+<script src="app.js?v=20261128-2005"></script>
 </body>
 </html>
