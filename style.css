@@ -1,43 +1,43 @@
-:root{--ink:#fff;--mut:#d9d6ff;--gold:#ffd23f;--pink:#ff3d8b;--cyan:#27e1ff;--violet:#7c3aed}
+:root{--ink:#f4fbff;--mut:#c4ddeb;--accent:#43d8ed;--blue:#4382e8;--cyan:#35c8e3}
 *{box-sizing:border-box;margin:0}
 html,body{min-height:100%}
-body{font-family:'Poppins',sans-serif;color:var(--ink);background:linear-gradient(135deg,#1b0a4a,#3b0f7a 45%,#0b2a6f);background-attachment:fixed;overflow-x:hidden}
+body{font-family:'Poppins',sans-serif;color:var(--ink);background:linear-gradient(135deg,#07182f,#0b3156 45%,#061d36);background-attachment:fixed;overflow-x:hidden}
 .blob{position:fixed;border-radius:50%;filter:blur(70px);opacity:.55;z-index:0;animation:float 14s ease-in-out infinite alternate}
-.b1{width:420px;height:420px;background:var(--pink);top:-110px;left:-90px}
+.b1{width:420px;height:420px;background:var(--blue);top:-110px;left:-90px}
 .b2{width:380px;height:380px;background:var(--cyan);bottom:-120px;right:-80px;animation-delay:-5s}
-.b3{width:300px;height:300px;background:var(--gold);top:45%;left:55%;opacity:.3;animation-delay:-9s}
+.b3{width:300px;height:300px;background:var(--accent);top:45%;left:55%;opacity:.3;animation-delay:-9s}
 @keyframes float{to{transform:translate(50px,-40px) scale(1.15)}}
 
 .glass{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);box-shadow:0 20px 60px rgba(10,0,50,.45),inset 0 1px 0 rgba(255,255,255,.35);border-radius:28px}
 .wrap{position:relative;z-index:1;min-height:100vh;display:grid;place-items:center;padding:24px}
 .card{width:min(460px,100%);padding:34px 28px;text-align:center}
-.logo{font-size:56px;filter:drop-shadow(0 6px 14px rgba(255,210,63,.6))}
+.logo{font-size:56px;filter:drop-shadow(0 6px 14px rgba(67,216,237,.6))}
 h1,h2,h3,.btn,.chip b{font-family:'Fredoka',sans-serif}
-h1{font-size:clamp(2.2rem,8vw,3rem);font-weight:700;background:linear-gradient(90deg,var(--gold),var(--pink),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
+h1{font-size:clamp(2.2rem,8vw,3rem);font-weight:700;background:linear-gradient(90deg,var(--accent),var(--blue),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
 .sub{color:var(--mut);margin:6px 0 22px;font-size:.95rem}
 form{display:grid;gap:14px;text-align:left}
 label{display:grid;gap:6px;font-size:.85rem;font-weight:500;color:var(--mut)}
 input{width:100%;padding:13px 15px;border-radius:14px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.14);color:#fff;font:600 1rem 'Poppins',sans-serif;outline:none;transition:.2s}
 input::placeholder{color:rgba(255,255,255,.45);font-weight:400}
-input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(255,210,63,.3)}
+input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(67,216,237,.3)}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .error{color:#ffd0d8;background:rgba(255,40,90,.25);border-radius:10px;padding:0;font-size:.85rem;min-height:0}
 .error:not(:empty){padding:9px 12px}
 
-.btn{border:0;cursor:pointer;padding:14px 22px;border-radius:16px;font-size:1.1rem;font-weight:700;color:#3a1500;background:linear-gradient(180deg,#ffe66d,#ffb300);box-shadow:0 6px 0 #c77800,0 12px 24px rgba(255,170,0,.4);transition:transform .1s,box-shadow .1s}
+.btn{border:0;cursor:pointer;padding:14px 22px;border-radius:16px;font-size:1.1rem;font-weight:700;color:#08243d;background:linear-gradient(180deg,#a1f5ff,#43d8ed);box-shadow:0 6px 0 #137b9b,0 12px 24px rgba(46,195,222,.35);transition:transform .1s,box-shadow .1s}
 .btn:hover{transform:translateY(-2px)}
-.btn:active{transform:translateY(4px);box-shadow:0 2px 0 #c77800}
+.btn:active{transform:translateY(4px);box-shadow:0 2px 0 #137b9b}
 .btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
-.btn.alt{color:#fff;background:linear-gradient(180deg,#ff5fa2,#d6177a);box-shadow:0 6px 0 #8d0b50,0 12px 24px rgba(255,61,139,.35)}
+.btn.alt{color:#fff;background:linear-gradient(180deg,#6799f4,#315fc8);box-shadow:0 6px 0 #173e91,0 12px 24px rgba(49,95,200,.35)}
 .btn.ghost{color:#fff;background:rgba(255,255,255,.18);box-shadow:none;border:1px solid rgba(255,255,255,.4)}
 :focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
 
-.modal{position:fixed;inset:0;z-index:10;display:grid;place-items:center;padding:14px;background:rgba(10,0,40,.6);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);opacity:0;visibility:hidden;transition:.3s}
+.modal{position:fixed;inset:0;z-index:10;display:grid;place-items:center;padding:14px;background:rgba(3,14,31,.7);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);opacity:0;visibility:hidden;transition:.3s}
 .modal.open{opacity:1;visibility:visible}
 .dialog{position:relative;width:min(980px,100%);max-height:96vh;overflow:auto;padding:22px;transform:scale(.92) translateY(20px);transition:.35s cubic-bezier(.2,1.4,.4,1)}
 .modal.open .dialog{transform:none}
 .x{position:absolute;top:14px;right:14px;width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.15);color:#fff;font-size:1rem;cursor:pointer}
-h2{text-align:center;font-size:clamp(1.5rem,5vw,2.3rem);padding:0 40px;color:var(--gold);text-shadow:0 0 24px rgba(255,210,63,.6)}
+h2{text-align:center;font-size:clamp(1.5rem,5vw,2.3rem);padding:0 40px;color:var(--accent);text-shadow:0 0 24px rgba(67,216,237,.45)}
 .estado{text-align:center;color:var(--mut);margin:4px 0 12px;min-height:1.4em}
 .grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px;align-items:center}
 .globewrap{position:relative;width:100%;max-width:440px;margin:auto}
@@ -58,7 +58,7 @@ canvas{width:100%;height:auto;display:block}
 .lista-ganadores,.lista-agua-final{list-style:none;padding:0;display:grid;gap:3px;max-height:280px;overflow:auto}
 .lista-ganadores[hidden],.lista-agua-final[hidden]{display:none}
 .ganador-final{display:flex;align-items:center;justify-content:space-between;padding:2px 10px;border-radius:16px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3)}
-.ganador-final span{font-weight:600;color:var(--gold)}
+.ganador-final span{font-weight:600;color:var(--accent)}
 .ganador-final strong{font-family:'Fredoka',sans-serif;font-size:clamp(1.5rem,3.5vw,1.8rem);line-height:1;text-shadow:0 3px 10px rgba(0,0,0,.3)}
 .lista-agua-final{gap:4px;max-height:100px}
 .lista-agua-final li{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:5px 10px;border-radius:10px;background:rgba(255,255,255,.1);color:var(--mut);font-size:.8rem}

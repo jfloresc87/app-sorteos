@@ -1,6 +1,6 @@
 (function () {
   const $ = (id) => document.getElementById(id);
-  const COLORS = ['#ff3d5a', '#ff9f1c', '#ffd23f', '#2ee6a6', '#27c4ff', '#7c5cff', '#ff4fd8', '#4dff6a'];
+  const COLORS = ['#28a9ff', '#48d9ee', '#3b6ff5', '#22c6cc', '#6b9bff', '#00a6c8', '#5de4f2', '#3478d4'];
   const cv = $('pecera'), ctx = cv.getContext('2d');
   const W = cv.width, H = cv.height, CX = W / 2, CY = 215, R = 190, BR = 21;
 
@@ -61,7 +61,7 @@
     ctx.fillStyle = c; ctx.beginPath(); ctx.arc(x, y, r, 0, 6.29); ctx.fill();
     ctx.fillStyle = g; ctx.fill();
     ctx.fillStyle = 'rgba(255,255,255,.92)'; ctx.beginPath(); ctx.arc(x, y, r * 0.56, 0, 6.29); ctx.fill();
-    ctx.fillStyle = '#2a1260'; ctx.font = '700 ' + (label.length > 3 ? 11 : 13) + 'px Fredoka, sans-serif';
+    ctx.fillStyle = '#12304f'; ctx.font = '700 ' + (label.length > 3 ? 11 : 13) + 'px Fredoka, sans-serif';
     ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(label, x, y + 1);
   }
 
@@ -69,7 +69,7 @@
     ctx.clearRect(0, 0, W, H);
     // base
     const bg = ctx.createLinearGradient(0, 400, 0, 460);
-    bg.addColorStop(0, '#ffd23f'); bg.addColorStop(1, '#c77800');
+    bg.addColorStop(0, '#43d8ed'); bg.addColorStop(1, '#12618a');
     ctx.fillStyle = bg; ctx.beginPath(); ctx.roundRect(CX - 110, 396, 220, 50, 16); ctx.fill();
     ctx.fillStyle = 'rgba(255,255,255,.35)'; ctx.fillRect(CX - 96, 402, 192, 4);
     // interior del vidrio
