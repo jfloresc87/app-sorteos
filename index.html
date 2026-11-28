@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Gran Sorteo</title>
+<title>Generador de resultados</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
@@ -15,7 +15,7 @@
 <main class="wrap">
   <section class="glass card">
     <div class="logo">🎟️</div>
-    <h1>Gran Sorteo</h1>
+    <h1>Generador de resultados</h1>
     <p class="sub">Configura tu sorteo y deja que la suerte decida</p>
     <form id="form" autocomplete="off">
       <label>Nombre del sorteo
@@ -32,6 +32,28 @@
           <input id="agua" type="number" min="0" max="50" value="2" required>
         </label>
       </div>
+      <details class="personalizacion">
+        <summary>Personalizar colores y logo</summary>
+        <div class="personalizacion-contenido">
+          <div class="colores">
+            <label>Fondo
+              <input id="color-fondo" type="color" value="#0b3156">
+            </label>
+            <label>Acento
+              <input id="color-acento" type="color" value="#43d8ed">
+            </label>
+            <label>Botones
+              <input id="color-botones" type="color" value="#43d8ed">
+            </label>
+          </div>
+          <label>Logo o imagen (máximo 5 MB)
+            <input id="logo-file" type="file" accept="image/png,image/jpeg,image/webp,image/gif">
+          </label>
+          <p id="logo-status" class="ayuda" role="status">Sin imagen seleccionada. Se mostrará en el sorteo y en los resultados descargados.</p>
+          <button id="quitar-logo" class="btn ghost quitar-logo" type="button" hidden>Quitar imagen</button>
+          <button id="restablecer-tema" class="btn ghost restablecer-tema" type="button">Restablecer colores</button>
+        </div>
+      </details>
       <p id="error" class="error" role="alert"></p>
       <button class="btn" type="submit">🎰 Iniciar sorteo</button>
     </form>
@@ -40,11 +62,12 @@
 
 <div id="modal" class="modal" aria-hidden="true">
   <div class="glass dialog" role="dialog" aria-modal="true">
+    <img id="logo-sorteo" class="logo-sorteo" alt="" hidden>
     <button id="cerrar" class="x" aria-label="Cerrar">✕</button>
     <h2 id="titulo">Sorteo</h2>
     <p id="estado" class="estado">Todo listo. ¡Que ruede la suerte!</p>
-    <div class="grid">
-      <div class="globewrap">
+    <div id="grid" class="grid">
+      <div id="globewrap" class="globewrap">
         <canvas id="pecera" width="420" height="460"></canvas>
         <div id="reveal" class="reveal"></div>
       </div>
@@ -62,8 +85,9 @@
         <div class="acciones">
           <button id="sacar" class="btn">Sacar bola</button>
           <button id="auto" class="btn alt">Sorteo automático</button>
-          <button id="copiar" class="btn ghost" hidden>Copiar resultados</button>
+          <button id="descargar-resultados" class="btn ghost" hidden>Descargar resultados</button>
         </div>
+        <p id="error-imagen" class="error" role="alert"></p>
       </div>
     </div>
   </div>
