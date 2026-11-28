@@ -205,12 +205,27 @@
 
   function centrarResultados() {
     const globe = $('globewrap'), grid = $('grid');
+    const side = grid.querySelector('.side');
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const ocultarPecera = () => {
       if (!globe.classList.contains('finalizado')) return;
+      const before = side.getBoundingClientRect();
       globe.hidden = true;
       grid.classList.add('resultados-centrados');
+      if (reducedMotion) return;
+      const after = side.getBoundingClientRect();
+      if (!before.width || !after.width) return;
+      const dx = before.left - after.left, dy = before.top - after.top;
+      const sx = before.width / after.width, sy = before.height / after.height;
+      const previousOrigin = side.style.transformOrigin;
+      side.style.transformOrigin = 'top left';
+      const animation = side.animate([
+        { transform: 'translate(' + dx + 'px, ' + dy + 'px) scale(' + sx + ', ' + sy + ')' },
+        { transform: 'translate(0, 0) scale(1, 1)' }
+      ], { duration: 950, easing: 'cubic-bezier(.22, 1, .36, 1)' });
+      animation.onfinish = () => { side.style.transformOrigin = previousOrigin; };
     };
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    if (reducedMotion) {
       ocultarPecera();
       return;
     }
@@ -248,26 +263,26 @@
 
   function dibujarLogo(ctx, logo, accent) {
     if (!logo) return;
-    const size = 112, x = (1080 - size) / 2, y = 88, inset = 9;
+    const size = 190, x = (1080 - size) / 2, y = 42, inset = 14;
     const scale = Math.min((size - inset * 2) / logo.naturalWidth, (size - inset * 2) / logo.naturalHeight);
     const width = logo.naturalWidth * scale, height = logo.naturalHeight * scale;
     ctx.save();
     ctx.beginPath();
-    ctx.roundRect(x, y, size, size, 22);
+    ctx.roundRect(x, y, size, size, 28);
     ctx.shadowColor = accent;
     ctx.shadowBlur = 30;
     ctx.fillStyle = 'rgba(255,255,255,.16)';
     ctx.fill();
     ctx.shadowBlur = 0;
     ctx.beginPath();
-    ctx.roundRect(x + inset, y + inset, size - inset * 2, size - inset * 2, 16);
+    ctx.roundRect(x + inset, y + inset, size - inset * 2, size - inset * 2, 22);
     ctx.clip();
     ctx.drawImage(logo, x + (size - width) / 2, y + (size - height) / 2, width, height);
     ctx.restore();
     ctx.strokeStyle = accent;
     ctx.lineWidth = 3;
     ctx.beginPath();
-    ctx.roundRect(x, y, size, size, 22);
+    ctx.roundRect(x, y, size, size, 28);
     ctx.stroke();
   }
 
@@ -275,13 +290,10 @@
     const ganadores = prizeResults.slice().sort((a, b) => a.place - b.place);
     const accent = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim();
     const colors = getComputedStyle(document.documentElement);
-    const width = 1080, height = 1920, winnerTop = 500, waterColumns = 3;
+    const width = 1080, height = 1920, winnerTop = 488, winnerAreaHeight = 560, waterColumns = 3;
     const winnerRows = Math.ceil(ganadores.length / 2);
     const waterRows = Math.ceil(waterResults.length / waterColumns);
-    const rowUnit = Math.min(68, (height - winnerTop - 170) / (winnerRows + waterRows * 0.72));
-    const winnerHeight = rowUnit, waterHeight = rowUnit * 0.72;
-    const waterTitleY = winnerTop + winnerRows * winnerHeight + 34;
-    const waterTop = waterTitleY + 30;
+    const waterTitleY = 1090, waterTop = 1130, waterAreaHeight = 460;
     const canvas = document.createElement('canvas');
     canvas.width = width;
     canvas.height = height;
@@ -304,27 +316,37 @@
       ctx.fill();
     }
     ctx.globalAlpha = 1;
+    ctx.fillStyle = 'rgba(255,255,255,.07)';
+    ctx.beginPath();
+    ctx.roundRect(54, 472, width - 108, 588, 28);
+    ctx.fill();
+    ctx.beginPath();
+    ctx.roundRect(54, 1120, width - 108, 480, 28);
+    ctx.fill();
     dibujarLogo(ctx, logo, accent);
 
     ctx.textAlign = 'center';
     ctx.fillStyle = accent;
     ctx.font = '600 26px Poppins, sans-serif';
-    ctx.fillText('RESULTADOS DEL SORTEO', width / 2, 278);
+    ctx.fillText('RESULTADOS DEL SORTEO', width / 2, 282);
     ctx.fillStyle = '#fff';
     ctx.font = '700 56px Fredoka, sans-serif';
-    ctx.fillText(cfg.name, width / 2, 352, 960);
+    ctx.fillText(cfg.name, width / 2, 356, 960);
     ctx.fillStyle = rgbaColor(accent, 0.75);
-    ctx.fillRect(70, 394, width - 140, 3);
+    ctx.fillRect(70, 398, width - 140, 3);
 
     ctx.fillStyle = accent;
     ctx.font = '700 32px Fredoka, sans-serif';
-    ctx.fillText('GANADORES', width / 2, 462);
+    ctx.fillText('GANADORES', width / 2, 456);
+    const winnerSlotHeight = winnerAreaHeight / winnerRows;
+    const winnerCardHeight = Math.max(16, Math.min(96, winnerSlotHeight - 4));
     ganadores.forEach((ganador, index) => {
       const row = Math.floor(index / 2);
       const isSoloLast = ganadores.length % 2 === 1 && index === ganadores.length - 1 && ganadores.length > 1;
       const cardWidth = (width - 140 - 16) / 2;
       const x = isSoloLast ? (width - cardWidth) / 2 : 70 + (index % 2) * (cardWidth + 16);
-      const y = winnerTop + row * winnerHeight, rowWidth = cardWidth, cardHeight = winnerHeight - 5;
+      const y = winnerTop + row * winnerSlotHeight + (winnerSlotHeight - winnerCardHeight) / 2;
+      const rowWidth = cardWidth, cardHeight = winnerCardHeight;
       ctx.fillStyle = ganador.place === 1 ? rgbaColor(accent, 0.24) : 'rgba(255,255,255,.12)';
       ctx.strokeStyle = ganador.place === 1 ? accent : 'rgba(255,255,255,.25)';
       ctx.lineWidth = ganador.place === 1 ? 2 : 1;
@@ -334,40 +356,59 @@
       ctx.stroke();
       ctx.textAlign = 'left';
       ctx.fillStyle = accent;
-      ctx.font = '700 ' + Math.max(14, Math.min(21, cardHeight * 0.48)) + 'px Fredoka, sans-serif';
-      ctx.fillText(ordinal(ganador.place) + ' LUGAR', x + 18, y + cardHeight * 0.66);
+      ctx.font = '700 ' + Math.max(11, Math.min(22, cardHeight * 0.4)) + 'px Fredoka, sans-serif';
+      ctx.fillText(ordinal(ganador.place) + ' LUGAR', x + 18, y + cardHeight * 0.64);
       ctx.textAlign = 'right';
       ctx.fillStyle = '#fff';
-      ctx.font = '700 ' + Math.max(18, Math.min(34, cardHeight * 0.62)) + 'px Fredoka, sans-serif';
-      ctx.fillText(String(ganador.number), x + rowWidth - 18, y + cardHeight * 0.68);
+      ctx.font = '700 ' + Math.max(13, Math.min(34, cardHeight * 0.56)) + 'px Fredoka, sans-serif';
+      ctx.fillText(String(ganador.number), x + rowWidth - 18, y + cardHeight * 0.66);
     });
 
     ctx.textAlign = 'center';
     ctx.fillStyle = accent;
     ctx.font = '700 28px Fredoka, sans-serif';
-    ctx.fillText(waterResults.length ? 'NÚMEROS AL AGUA' : 'SIN NÚMEROS AL AGUA', width / 2, waterTitleY);
+    ctx.fillText('NÚMEROS AL AGUA', width / 2, waterTitleY);
+    if (!waterResults.length) {
+      ctx.fillStyle = 'rgba(255,255,255,.8)';
+      ctx.font = '500 22px Poppins, sans-serif';
+      ctx.fillText('No hubo números al agua en este sorteo', width / 2, waterTop + waterAreaHeight / 2 + 8);
+    }
+    const waterSlotHeight = waterRows ? waterAreaHeight / waterRows : 0;
+    const waterCardHeight = waterRows ? Math.max(18, Math.min(72, waterSlotHeight - 6)) : 0;
     waterResults.forEach((resultado, index) => {
       const gap = 12, rowWidth = (width - 140 - gap * (waterColumns - 1)) / waterColumns;
       const x = 70 + (index % waterColumns) * (rowWidth + gap);
-      const y = waterTop + Math.floor(index / waterColumns) * waterHeight;
+      const row = Math.floor(index / waterColumns);
+      const y = waterTop + row * waterSlotHeight + (waterSlotHeight - waterCardHeight) / 2;
       ctx.fillStyle = 'rgba(255,255,255,.12)';
       ctx.beginPath();
-      ctx.roundRect(x, y, rowWidth, waterHeight - 4, Math.min(10, waterHeight / 3));
+      ctx.roundRect(x, y, rowWidth, waterCardHeight, Math.min(12, waterCardHeight / 3));
       ctx.fill();
       ctx.textAlign = 'left';
       ctx.fillStyle = '#e8f4ff';
-      ctx.font = '500 ' + Math.max(12, Math.min(18, waterHeight * 0.52)) + 'px Poppins, sans-serif';
-      ctx.fillText(ordinal(resultado.order) + ' número al agua', x + 12, y + waterHeight * 0.65, rowWidth - 72);
+      ctx.font = '500 ' + Math.max(12, Math.min(20, waterCardHeight * 0.34)) + 'px Poppins, sans-serif';
+      ctx.fillText(ordinal(resultado.order) + ' número al agua', x + 14, y + waterCardHeight * 0.64, rowWidth - 80);
       ctx.textAlign = 'right';
       ctx.fillStyle = accent;
-      ctx.font = '700 ' + Math.max(16, Math.min(24, waterHeight * 0.68)) + 'px Fredoka, sans-serif';
-      ctx.fillText(String(resultado.number), x + rowWidth - 12, y + waterHeight * 0.67);
+      ctx.font = '700 ' + Math.max(15, Math.min(26, waterCardHeight * 0.44)) + 'px Fredoka, sans-serif';
+      ctx.fillText(String(resultado.number), x + rowWidth - 14, y + waterCardHeight * 0.67);
     });
 
+    ctx.fillStyle = 'rgba(255,255,255,.07)';
+    ctx.beginPath();
+    ctx.roundRect(54, 1630, width - 108, 252, 28);
+    ctx.fill();
     ctx.textAlign = 'center';
     ctx.fillStyle = 'rgba(255,255,255,.78)';
-    ctx.font = '500 18px Poppins, sans-serif';
-    ctx.fillText('¡Gracias por participar!', width / 2, height - 38);
+    ctx.font = '500 20px Poppins, sans-serif';
+    ctx.fillText('Los ganadores serán contactados a la brevedad posible', width / 2, 1690, 930);
+    ctx.fillText('para coordinar la entrega de su premio.', width / 2, 1726, 930);
+    ctx.fillStyle = accent;
+    ctx.font = '600 21px Poppins, sans-serif';
+    ctx.fillText('Agradecemos profundamente su participación y cooperación.', width / 2, 1790, 930);
+    ctx.fillStyle = 'rgba(255,255,255,.88)';
+    ctx.font = '500 19px Poppins, sans-serif';
+    ctx.fillText('¡Gracias de corazón por ser parte de este sorteo!', width / 2, 1830, 930);
     return canvas;
   }
 
