@@ -503,37 +503,43 @@
     const status = $('logo-status');
     if (file.size > MAX_LOGO_SIZE) {
       status.classList.add('error');
+      status.classList.remove('cargado');
       status.textContent = 'La imagen supera el máximo de 5 MB.';
       event.target.value = '';
       return;
     }
     if (!['image/png', 'image/jpeg', 'image/webp', 'image/gif'].includes(file.type)) {
       status.classList.add('error');
+      status.classList.remove('cargado');
       status.textContent = 'Usa una imagen PNG, JPG, WEBP o GIF.';
       event.target.value = '';
       return;
     }
     if (logoUrl) URL.revokeObjectURL(logoUrl);
-    logoUrl = URL.createObjectURL(file);
+    const selectedLogoUrl = URL.createObjectURL(file);
+    logoUrl = selectedLogoUrl;
     const logo = $('logo-sorteo');
     logo.onload = () => {
-      if (logo.src !== logoUrl) return;
+      if (logoUrl !== selectedLogoUrl) return;
       status.classList.remove('error');
-      status.textContent = file.name + ' · Se usará en el sorteo y en los resultados descargados.';
+      status.classList.add('cargado');
+      status.textContent = '✓ Imagen cargada correctamente: ' + file.name + '. Se usará en el sorteo y en los resultados descargados.';
     };
     logo.onerror = () => {
-      if (logo.src !== logoUrl) return;
-      URL.revokeObjectURL(logoUrl);
+      if (logoUrl !== selectedLogoUrl) return;
+      URL.revokeObjectURL(selectedLogoUrl);
       logoUrl = null;
       logo.hidden = true;
       status.classList.add('error');
+      status.classList.remove('cargado');
       status.textContent = 'No se pudo cargar esa imagen.';
       $('quitar-logo').hidden = true;
     };
-    logo.src = logoUrl;
+    logo.src = selectedLogoUrl;
     logo.hidden = false;
     $('quitar-logo').hidden = false;
     status.classList.remove('error');
+    status.classList.remove('cargado');
     status.textContent = 'Cargando ' + file.name + '…';
   });
   $('quitar-logo').onclick = () => {
@@ -544,6 +550,7 @@
     $('logo-sorteo').hidden = true;
     $('logo-file').value = '';
     $('logo-status').classList.remove('error');
+    $('logo-status').classList.remove('cargado');
     $('logo-status').textContent = 'Sin imagen seleccionada. Se mostrará en el sorteo y en los resultados descargados.';
     $('quitar-logo').hidden = true;
   };
