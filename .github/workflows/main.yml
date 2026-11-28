@@ -25,7 +25,7 @@ jobs:
           protocol: ftp
           port: 21
           local-dir: ./
-          server-dir: /home/ulnlxkwm/brisasdelnorteuv8.cl/sorteo/
+          server-dir: /home/ulnlxkwm/sorteo/
           exclude: |
             **/.git*
             **/.git*/**
