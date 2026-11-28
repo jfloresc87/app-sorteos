@@ -25,7 +25,7 @@ jobs:
           protocol: ftp
           port: 21
           local-dir: ./
-          server-dir: /sorteo/
+          server-dir: ./
           exclude: |
             **/.git*
             **/.git*/**
