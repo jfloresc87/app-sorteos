@@ -263,26 +263,26 @@
 
   function dibujarLogo(ctx, logo, accent) {
     if (!logo) return;
-    const size = 190, x = (1080 - size) / 2, y = 42, inset = 14;
+    const size = 280, x = (1080 - size) / 2, y = 20, inset = 14;
     const scale = Math.min((size - inset * 2) / logo.naturalWidth, (size - inset * 2) / logo.naturalHeight);
     const width = logo.naturalWidth * scale, height = logo.naturalHeight * scale;
     ctx.save();
     ctx.beginPath();
     ctx.roundRect(x, y, size, size, 28);
     ctx.shadowColor = accent;
-    ctx.shadowBlur = 30;
-    ctx.fillStyle = 'rgba(255,255,255,.16)';
+    ctx.shadowBlur = 42;
+    ctx.fillStyle = 'rgba(255,255,255,.2)';
     ctx.fill();
     ctx.shadowBlur = 0;
     ctx.beginPath();
-    ctx.roundRect(x + inset, y + inset, size - inset * 2, size - inset * 2, 22);
+    ctx.roundRect(x + inset, y + inset, size - inset * 2, size - inset * 2, 24);
     ctx.clip();
     ctx.drawImage(logo, x + (size - width) / 2, y + (size - height) / 2, width, height);
     ctx.restore();
     ctx.strokeStyle = accent;
-    ctx.lineWidth = 3;
+    ctx.lineWidth = 4;
     ctx.beginPath();
-    ctx.roundRect(x, y, size, size, 28);
+    ctx.roundRect(x, y, size, size, 32);
     ctx.stroke();
   }
 
@@ -290,10 +290,10 @@
     const ganadores = prizeResults.slice().sort((a, b) => a.place - b.place);
     const accent = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim();
     const colors = getComputedStyle(document.documentElement);
-    const width = 1080, height = 1920, winnerTop = 488, winnerAreaHeight = 560, waterColumns = 3;
+    const width = 1080, height = 1920, winnerTop = 548, winnerAreaHeight = 500, waterColumns = 3;
     const winnerRows = Math.ceil(ganadores.length / 2);
     const waterRows = Math.ceil(waterResults.length / waterColumns);
-    const waterTitleY = 1090, waterTop = 1130, waterAreaHeight = 460;
+    const waterTitleY = 1102, waterTop = 1140, waterAreaHeight = 450;
     const canvas = document.createElement('canvas');
     canvas.width = width;
     canvas.height = height;
@@ -318,26 +318,26 @@
     ctx.globalAlpha = 1;
     ctx.fillStyle = 'rgba(255,255,255,.07)';
     ctx.beginPath();
-    ctx.roundRect(54, 472, width - 108, 588, 28);
+    ctx.roundRect(54, 532, width - 108, 540, 28);
     ctx.fill();
     ctx.beginPath();
-    ctx.roundRect(54, 1120, width - 108, 480, 28);
+    ctx.roundRect(54, 1132, width - 108, 468, 28);
     ctx.fill();
     dibujarLogo(ctx, logo, accent);
 
     ctx.textAlign = 'center';
     ctx.fillStyle = accent;
     ctx.font = '600 26px Poppins, sans-serif';
-    ctx.fillText('RESULTADOS DEL SORTEO', width / 2, 282);
+    ctx.fillText('RESULTADOS DEL SORTEO', width / 2, 344);
     ctx.fillStyle = '#fff';
     ctx.font = '700 56px Fredoka, sans-serif';
-    ctx.fillText(cfg.name, width / 2, 356, 960);
+    ctx.fillText(cfg.name, width / 2, 420, 960);
     ctx.fillStyle = rgbaColor(accent, 0.75);
-    ctx.fillRect(70, 398, width - 140, 3);
+    ctx.fillRect(70, 462, width - 140, 3);
 
     ctx.fillStyle = accent;
     ctx.font = '700 32px Fredoka, sans-serif';
-    ctx.fillText('GANADORES', width / 2, 456);
+    ctx.fillText('GANADORES', width / 2, 518);
     const winnerSlotHeight = winnerAreaHeight / winnerRows;
     const winnerCardHeight = Math.max(16, Math.min(96, winnerSlotHeight - 4));
     ganadores.forEach((ganador, index) => {

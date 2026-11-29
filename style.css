@@ -40,7 +40,7 @@ input[type=file]::file-selector-button{margin-right:8px;padding:6px 9px;border:0
 .ayuda{color:var(--mut);font-size:.75rem;line-height:1.45;margin-top:-5px}
 .ayuda.cargado{color:#a9f5ce;font-weight:600}
 .quitar-logo,.restablecer-tema{padding:8px 10px;font-size:.78rem}
-.logo-sorteo{position:absolute;z-index:2;top:14px;left:14px;width:56px;height:56px;object-fit:contain;padding:4px;border:1px solid rgba(255,255,255,.45);border-radius:12px;background:rgba(4,20,40,.72);filter:drop-shadow(0 3px 8px rgba(0,0,0,.3))}
+.logo-sorteo{position:absolute;z-index:2;top:14px;left:14px;width:72px;height:72px;object-fit:contain;padding:5px;border:1px solid rgba(255,255,255,.45);border-radius:14px;background:rgba(4,20,40,.72);filter:drop-shadow(0 3px 8px rgba(0,0,0,.3))}
 
 .btn{border:0;cursor:pointer;padding:14px 22px;border-radius:16px;font-size:1.1rem;font-weight:700;color:var(--button-text);background:linear-gradient(180deg,var(--button-top),var(--button-base));box-shadow:0 6px 0 var(--button-dark),0 12px 24px var(--button-shadow);transition:transform .1s,box-shadow .1s}
 .btn:hover{transform:translateY(-2px)}
@@ -55,7 +55,7 @@ input[type=file]::file-selector-button{margin-right:8px;padding:6px 9px;border:0
 .dialog{position:relative;width:min(980px,100%);max-height:96vh;overflow:auto;padding:22px;transform:scale(.92) translateY(20px);transition:.35s cubic-bezier(.2,1.4,.4,1)}
 .modal.open .dialog{transform:none}
 .x{position:absolute;top:14px;right:14px;width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.15);color:#fff;font-size:1rem;cursor:pointer}
-h2{text-align:center;font-size:clamp(1.5rem,5vw,2.3rem);line-height:1.12;overflow-wrap:anywhere;padding:0 58px;color:var(--accent);text-shadow:0 0 24px var(--accent-glow)}
+h2{text-align:center;font-size:clamp(1.5rem,5vw,2.3rem);line-height:1.12;overflow-wrap:anywhere;padding:0 78px;color:var(--accent);text-shadow:0 0 24px var(--accent-glow)}
 .estado{text-align:center;color:var(--mut);line-height:1.45;margin:6px 0 14px;min-height:1.4em}
 .grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px;align-items:center}
 .grid.resultados-centrados{grid-template-columns:minmax(0,1fr)}
@@ -93,6 +93,6 @@ canvas{width:100%;height:auto;display:block}
 .acciones{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}
 .acciones .btn{flex:1 1 150px;padding:12px 14px;font-size:1rem}
 
-@media(max-width:760px){.grid{grid-template-columns:1fr}.lista{max-height:220px}.dialog{padding:50px 16px 16px}.logo-sorteo{top:10px;left:10px;width:44px;height:44px}.x{top:10px;right:10px;width:34px;height:34px}h2{padding:0 52px;font-size:clamp(1.35rem,6vw,1.9rem)}}
+@media(max-width:760px){.grid{grid-template-columns:1fr}.lista{max-height:220px}.dialog{padding:50px 16px 16px}.logo-sorteo{top:10px;left:10px;width:56px;height:56px}.x{top:10px;right:10px;width:34px;height:34px}h2{padding:0 66px;font-size:clamp(1.35rem,6vw,1.9rem)}}
 @media(max-width:400px){.dialog{padding:48px 12px 12px}.personalizacion{padding:10px}.colores{gap:7px}.colores label{font-size:.76rem}.color-picker{height:48px}}
 @media(prefers-reduced-motion:reduce){.blob{animation:none}.globewrap{transition:none}}
